@@ -354,9 +354,6 @@ const COMMANDS: Record<string, Command> = {
             <div className="py-2 space-y-1">
               <div className="text-[var(--pt-accent)]"># reece.so</div>
               <div className="text-[var(--pt-text-dim)]">
-                Personal website, themed daily by AI.
-              </div>
-              <div className="text-[var(--pt-text-dim)]">
                 Type &apos;help&apos; for navigation commands.
               </div>
             </div>,

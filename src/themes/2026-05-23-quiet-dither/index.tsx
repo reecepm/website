@@ -5,14 +5,12 @@ import type { ThemeComponentProps } from '@/themes/manifest';
 import type { BlogEntry, ColorScheme, ExperimentEntry } from '@/theme-runtime/types';
 import { getColors } from './palette';
 import { meta } from './meta';
-import Navigator from './Navigator';
 import AmbientField from './AmbientField';
 import RippleField from './RippleField';
 import DevelopTransition from './DevelopTransition';
 import Landing from './Landing';
+import Header, { SchemeToggleContext } from './Header';
 import './theme.css';
-
-const initialSlug = `${meta.date}-${meta.id}`;
 
 const monthYear = (date: Date) =>
   date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
@@ -26,22 +24,6 @@ const matchExperimentPath = (pathname: string): string | null => {
   const m = pathname.match(/^\/experiments\/(.+?)\/?$/);
   return m ? m[1] : null;
 };
-
-const Header = () => (
-  <header className="flex items-baseline justify-between">
-    <a href="/" className="qd-mono text-[13px] text-[var(--qd-text)] no-underline hover:text-[var(--qd-accent)] transition-colors">
-      reece.so
-    </a>
-    <nav className="qd-mono flex items-baseline gap-4 text-[13px]">
-      <a href="/experiments" className="text-[var(--qd-muted)] no-underline hover:text-[var(--qd-accent)] transition-colors">
-        experiments
-      </a>
-      <a href="/blog" className="text-[var(--qd-muted)] no-underline hover:text-[var(--qd-accent)] transition-colors">
-        writing
-      </a>
-    </nav>
-  </header>
-);
 
 const Rule = () => <hr className="h-px border-0 bg-[var(--qd-line)] m-0" />;
 
@@ -260,17 +242,12 @@ export default function QuietDither({ content, pathname }: ThemeComponentProps) 
     <ContentProvider content={content}>
       <AmbientField colors={colors} />
 
-      <div className="qd-page">{renderView(displayPath, content)}</div>
+      <SchemeToggleContext.Provider value={{ scheme, toggle: toggleTheme }}>
+        <div className="qd-page">{renderView(displayPath, content)}</div>
+      </SchemeToggleContext.Provider>
 
       <RippleField colors={colors} />
       <DevelopTransition colors={colors} trigger={trigger} onCovered={onCovered} />
-
-      <Navigator
-        initialSlug={initialSlug}
-        about={content.about}
-        scheme={scheme}
-        onToggleTheme={toggleTheme}
-      />
     </ContentProvider>
   );
 }

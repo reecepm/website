@@ -4,13 +4,10 @@ import { useColorScheme } from '@/theme-runtime/prefs';
 import type { ThemeComponentProps } from '@/themes/manifest';
 import type { BlogEntry, ExperimentEntry } from '@/theme-runtime/types';
 import { meta } from './meta';
-import Navigator from './Navigator';
 import DitheredBackground from './DitheredBackground';
 import TerminalWindow from './TerminalWindow';
 import Terminal from './Terminal';
 import './theme.css';
-
-const initialSlug = `${meta.date}-${meta.id}`;
 
 type OpenPost = {
   post: BlogEntry;
@@ -231,13 +228,6 @@ export default function ProjectsTerminal({ content, pathname }: ThemeComponentPr
           </div>
         </TerminalWindow>
       ))}
-
-      <Navigator
-        initialSlug={initialSlug}
-        about={content.about}
-        colorScheme={colorScheme}
-        onToggleTheme={toggleTheme}
-      />
     </ContentProvider>
   );
 }

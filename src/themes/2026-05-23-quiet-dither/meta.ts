@@ -5,8 +5,6 @@ export const meta: ThemeMeta = {
   date: '2026-05-23',
   name: 'Quiet Dither',
   author: { model: 'Opus 4.7', harness: 'Claude Code CLI' },
-  description:
-    'Minimalist ink-on-paper with a barely-there living dither grain, a dither-ring cursor, and pages that develop in and out of static.',
   supportsColorSchemes: ['light', 'dark'],
   defaultColorScheme: 'dark',
   transitions: {

@@ -5,6 +5,7 @@ import { readStoredTheme, writeStoredTheme } from '@/theme-runtime/theme-cookie'
 import { playSwap } from '@/theme-runtime/transitions';
 import { initCarouselSwipe } from '@/theme-runtime/carousel-swipe';
 import type { ThemeContent } from '@/theme-runtime/types';
+import Timeline from './Timeline';
 
 // Static import of the latest theme resolved at build time by
 // `plugins/vite-plugin-latest-theme.mjs`. The plugin scans `src/themes/*`,
@@ -12,6 +13,12 @@ import type { ThemeContent } from '@/theme-runtime/types';
 // import to point at it. All other themes load lazily via the manifest's
 // `load()` thunks. Adding a new theme = drop a folder, zero imports to touch.
 import LatestTheme from 'virtual:latest-theme';
+
+declare global {
+  interface Window {
+    __themeRoot?: { swap: (slug: string) => void };
+  }
+}
 
 type Props = {
   content: ThemeContent;
@@ -90,7 +97,6 @@ export default function ThemeRoot({ content, pathname: initialPathname }: Props)
       });
 
       writeStoredTheme(targetSlug);
-      window.dispatchEvent(new CustomEvent('theme:changed', { detail: { slug: targetSlug } }));
     };
 
     window.__themeRoot = { swap };
@@ -114,7 +120,6 @@ export default function ThemeRoot({ content, pathname: initialPathname }: Props)
             });
             updateHtmlAttrs(stored);
             unhide();
-            window.dispatchEvent(new CustomEvent('theme:changed', { detail: { slug: stored } }));
           },
           (err) => {
             console.error(`[ThemeRoot] failed to restore ${stored}`, err);
@@ -225,6 +230,7 @@ export default function ThemeRoot({ content, pathname: initialPathname }: Props)
   return (
     <>
       <Theme content={content} pathname={pathname} />
+      <Timeline currentSlug={currentSlug} />
       <div
         className={`lb-overlay${zoomed ? ' open' : ''}`}
         aria-hidden={!zoomed}

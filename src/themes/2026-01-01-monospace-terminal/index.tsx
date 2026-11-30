@@ -5,10 +5,7 @@ import type { ThemeComponentProps } from '@/themes/manifest';
 import type { BlogEntry, ExperimentEntry } from '@/theme-runtime/types';
 import { runScrambleIn } from './scramble-in';
 import { meta } from './meta';
-import Navigator from './Navigator';
 import './theme.css';
-
-const initialSlug = `${meta.date}-${meta.id}`;
 
 const formatFullDate = (date: Date) =>
   date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -468,7 +465,6 @@ export default function MonospaceTerminal({ content, pathname }: ThemeComponentP
   return (
     <ContentProvider content={content}>
       {view}
-      <Navigator initialSlug={initialSlug} about={content.about} />
     </ContentProvider>
   );
 }

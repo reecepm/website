@@ -21,6 +21,10 @@ html[data-theme-id='quiet-dither'] {
   --qd-hover: rgba(236, 238, 242, 0.06);
   --qd-font-sans: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
   --qd-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+  --timeline-font: var(--qd-font-mono);
+  --timeline-fg: var(--qd-text);
+  --timeline-bg: var(--qd-paper);
+  --timeline-accent: var(--qd-accent);
 
   background-color: var(--qd-paper);
   color: var(--qd-text);
@@ -40,13 +44,6 @@ html[data-theme-id='quiet-dither'][data-theme='light'] {
 
 html[data-theme-id='quiet-dither'] body {
   background-color: var(--qd-paper);
-  /* clear the floating version picker + the home-indicator safe area */
-  padding-bottom: calc(88px + env(safe-area-inset-bottom));
-}
-
-/* Floating version picker: 12px above the home-indicator safe area. */
-html[data-theme-id='quiet-dither'] .qd-nav {
-  bottom: calc(12px + env(safe-area-inset-bottom));
 }
 
 html[data-theme-id='quiet-dither'] ::selection {
@@ -57,13 +54,7 @@ html[data-theme-id='quiet-dither'] ::selection {
   font-family: var(--qd-font-mono);
 }
 
-/* The picker sits above the develop overlay, so its label stays visible during
-   a theme change — fade its colour to the new scheme rather than snapping. */
-html[data-theme-id='quiet-dither'] .qd-nav-text {
-  transition: color 500ms ease;
-}
-
-/* stacking: ambient (1) < page (2) < ripple (3) < develop (4) < navigator (100).
+/* stacking: ambient (1) < page (2) < ripple (3) < develop (4).
    Ambient must be a positive z-index: at -1 the opaque body background paints
    over it. The lightbox lives globally in ThemeRoot (z-index 2147483600), so
    the page no longer needs to avoid forming a stacking context. */

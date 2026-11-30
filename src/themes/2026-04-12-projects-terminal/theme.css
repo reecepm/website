@@ -71,6 +71,10 @@ html[data-theme-id='projects-terminal'] {
   --pt-border-bright: #2a2a44;
   --pt-selection: rgba(129, 140, 248, 0.25);
   --pt-font-mono: 'Geist Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+  --timeline-font: var(--pt-font-mono);
+  --timeline-fg: var(--pt-text);
+  --timeline-bg: var(--pt-surface-solid);
+  --timeline-accent: var(--pt-accent);
 
   background-color: var(--pt-bg);
   color: var(--pt-text);
@@ -96,7 +100,6 @@ html[data-theme-id='projects-terminal'][data-theme='light'] {
 
 html[data-theme-id='projects-terminal'] body {
   background-color: var(--pt-bg);
-  padding-bottom: calc(40px + env(safe-area-inset-bottom));
 }
 
 html[data-theme-id='projects-terminal'] ::selection {

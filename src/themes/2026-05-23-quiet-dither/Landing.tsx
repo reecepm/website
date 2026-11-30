@@ -1,3 +1,4 @@
+import Header from './Header';
 import { Reece, Experience, Projects, Blog, Socials } from '@/theme-runtime/content';
 
 const monthYear = (date: Date) =>
@@ -37,20 +38,7 @@ export default function Landing() {
 
       <div className="mx-auto max-w-[600px] px-6 py-20 flex flex-col gap-12">
 
-        {/* Top nav */}
-        <header className="flex items-baseline justify-between">
-          <a href="/" className="qd-mono text-[13px] text-[var(--qd-text)] no-underline hover:text-[var(--qd-accent)] transition-colors">
-            reece.so
-          </a>
-          <nav className="qd-mono flex items-baseline gap-4 text-[13px]">
-            <a href="/experiments" className="text-[var(--qd-muted)] no-underline hover:text-[var(--qd-accent)] transition-colors">
-              experiments
-            </a>
-            <a href="/blog" className="text-[var(--qd-muted)] no-underline hover:text-[var(--qd-accent)] transition-colors">
-              writing
-            </a>
-          </nav>
-        </header>
+        <Header />
 
         {/* Hero — centered */}
         <section className="flex flex-col items-center gap-4 text-center">

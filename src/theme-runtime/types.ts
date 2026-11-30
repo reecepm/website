@@ -50,27 +50,15 @@ export type BlogEntry = {
   body: string;
 };
 
-export type SiteInfo = {
-  title: string;
-  tagline: string;
-  description: string;
-};
-
 export type ThemeContent = {
   profile: Profile;
   experience: ExperienceEntry[];
   experiments: ExperimentEntry[];
   socials: SocialEntry[];
   blog: BlogEntry[];
-  about: SiteInfo;
 };
 
 export type ThemeAuthor = { model: string; harness: string };
-
-export type ThemeCredit = {
-  label: string;
-  url?: string;
-};
 
 /**
  * A single transition leg (out or in) declared by a theme's meta.
@@ -98,8 +86,6 @@ export type ThemeMeta = {
   date: string;
   name: string;
   author: ThemeAuthor;
-  description?: string;
-  inspiration?: ThemeCredit[];
   supportsColorSchemes?: ColorScheme[];
   defaultColorScheme?: ColorScheme;
   fonts?: FontSpec[];

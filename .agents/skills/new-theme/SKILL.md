@@ -11,15 +11,14 @@ Themes on this site are fully self-contained React components. The build system 
 
 Every theme lives at `src/themes/<YYYY-MM-DD>-<slug>/` (the folder name determines nothing semantically — the `date` field in `meta.ts` is what drives ordering, but **match the folder name to the date for consistency**).
 
-Inside the folder:
+Inside the folder (the version timeline is shared and rendered by `ThemeRoot`; a theme never builds its own footer or navigator):
 
-- `meta.ts` — exports a `ThemeMeta` object (id, date, name, author, description, transitions, fonts, color schemes)
-- `index.tsx` — default export is a React component accepting `{ content, pathname }`, wraps children in `<ContentProvider>`, and renders the theme's own navigator
-- `Navigator.tsx` — the theme's picker UI, built on top of the shared `useThemeNavigator` hook
-- `theme.css` — scoped CSS vars (`html[data-theme-id="..."]`), font imports, keyframes for in/out transitions, prose rules, and anything else that's genuinely CSS-layer
+- `meta.ts` — exports a `ThemeMeta` object (id, date, name, author, transitions, fonts, color schemes)
+- `index.tsx` — default export is a React component accepting `{ content, pathname }` and wraps children in `<ContentProvider>`
+- `theme.css` — scoped CSS vars (`html[data-theme-id="..."]`) including the four `--timeline-*` vars, font imports, keyframes for in/out transitions, prose rules, and anything else that's genuinely CSS-layer
 - Any helper files (custom animations, canvas scripts, sub-components) as the theme's concept requires
 
-**[reference.md](reference.md)** has full type signatures, the content/hooks/decorators the theme can consume, and annotated templates for each of the four files above. Read it before scaffolding so the new theme follows the existing patterns.
+**[reference.md](reference.md)** has full type signatures, the content/hooks/decorators the theme can consume, and annotated templates for each of the three files above. Read it before scaffolding so the new theme follows the existing patterns.
 
 ## Workflow
 
@@ -29,7 +28,7 @@ Inside the folder:
 
 3. **Pick a unique prefix** for the theme's CSS vars and class names (e.g. `mt-` for monospace-terminal, `nb-` for neon-brief). Using a prefix prevents cross-theme CSS collisions when multiple themes briefly coexist during view transitions.
 
-4. **Create the folder** and the four files. Cross-check against [reference.md](reference.md) — every requirement in that file is non-negotiable or the theme won't render correctly.
+4. **Create the folder** and the three files. Cross-check against [reference.md](reference.md) — every requirement in that file is non-negotiable or the theme won't render correctly.
 
 5. **Design concern: routing.** The theme's default export receives `pathname`. It's expected to render its own view for at least `/`, `/blog`, and `/blog/[slug]`. A theme may handle them as separate layouts, as a dialog overlay on the landing, as an inline section — the theme decides. Pathname normalization is already done by `ThemeRoot` (trailing slashes stripped), so match with equality: `pathname === '/blog'`. For blog posts, match with a regex on `/^\/blog\/(.+?)\/?$/` and look up `content.blog.find((p) => p.id === id)` — the `.body` field contains pre-rendered HTML.
 
@@ -50,6 +49,6 @@ Inside the folder:
 - `pnpm build` succeeds; the new theme is a new chunk if it's not the latest, or bundled into the main chunk if it is.
 - Landing page renders through the new theme when its `date` is the most recent.
 - `/blog` and `/blog/[slug]` render with the new theme's chrome.
-- User can switch between themes via the navigator; the declared out/in keyframes play.
+- User can switch between themes via the timeline ticks; the declared out/in keyframes play, and the ticks pick up the theme's `--timeline-*` colours.
 - Refresh on the new theme: no transition animation; the page lands on it silently.
 - The old theme's view of a blog post still renders correctly — your theme's CSS must not leak outside its `html[data-theme-id]` scope.

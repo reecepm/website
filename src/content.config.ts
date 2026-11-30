@@ -56,13 +56,4 @@ const profile = defineCollection({
   }),
 });
 
-const site = defineCollection({
-  loader: glob({ pattern: '**/*.json', base: './src/content/site' }),
-  schema: z.object({
-    title: z.string(),
-    tagline: z.string(),
-    description: z.string(),
-  }),
-});
-
-export const collections = { blog, experiments, experience, socials, profile, site };
+export const collections = { blog, experiments, experience, socials, profile };

@@ -8,7 +8,6 @@ Full signatures, content API, and annotated file templates. Read this before sca
 src/themes/YYYY-MM-DD-your-slug/
   meta.ts        # ThemeMeta export
   index.tsx      # default export React component
-  Navigator.tsx  # theme-owned picker UI (built on useThemeNavigator)
   theme.css      # scoped CSS vars, fonts, keyframes, prose
   [helpers...]   # anything else the theme needs
 ```
@@ -25,8 +24,6 @@ type ThemeMeta = {
   date: string;                    // 'YYYY-MM-DD' — drives ordering; newest wins
   name: string;                    // display name
   author: { model: string; harness: string };  // e.g. { model: 'Opus 4.6', harness: 'Claude Code CLI' }
-  description?: string;            // shown in the navigator + picker popover
-  inspiration?: ThemeCredit[];     // optional credit(s)
   supportsColorSchemes?: ('light' | 'dark')[];
   defaultColorScheme?: 'light' | 'dark';
   fonts?: FontSpec[];              // informational; actual loading happens in theme.css
@@ -35,8 +32,6 @@ type ThemeMeta = {
     in?:  { keyframes: string; duration: number; easing?: string };
   };
 };
-
-type ThemeCredit = { label: string; url?: string };
 
 type ThemeComponentProps = {
   content: ThemeContent;
@@ -49,7 +44,6 @@ type ThemeContent = {
   experiments: ExperimentEntry[];
   socials: SocialEntry[];
   blog: BlogEntry[];   // each has { id, title, date, description?, body }
-  about: SiteInfo;     // { title, tagline, description }
 };
 ```
 
@@ -72,33 +66,22 @@ import {
 
 The `.List` versions take a render-prop child: `<Projects.List>{(p, i) => <div>{p.name}</div>}</Projects.List>`.
 
-## Navigator runtime hook
+## Version timeline
 
-The picker UI is theme-owned, but the state and keyboard handling come from a shared hook so every theme's navigator behaves consistently.
+The version timeline is shared, not theme-owned. `ThemeRoot` renders it in the bottom-right corner on every theme: one faint tick per version. Hovering a tick names that version and its model, and clicking goes there. On touch, swiping across the ticks scrubs through versions. `[` and `]` step older and newer.
 
-```tsx
-import { useThemeNavigator } from '@/theme-runtime/navigator';
+A theme only restyles it, through four CSS variables set in the theme's scoped root rule:
 
-const {
-  themes,       // all themes, newest-first
-  current,      // the active theme entry
-  newer,        // theme after current in time, or undefined
-  older,        // theme before current in time, or undefined
-  expanded,     // whether the timeline list is open
-  setExpanded,
-  infoOpen,     // whether the about popover is open
-  setInfoOpen,
-  navigateTo,   // (entry) => void — writes cookie, triggers animated swap
-} = useThemeNavigator({ initialSlug, keyboard: true });
+```css
+html[data-theme-id="your-theme-id"] {
+  --timeline-font: var(--yt-font-mono);
+  --timeline-fg: var(--yt-text);
+  --timeline-bg: var(--yt-bg);
+  --timeline-accent: var(--yt-accent);
+}
 ```
 
-Default keyboard bindings (set via `keyboard: true`): `[` prev, `]` next, `/` toggle timeline, `?` toggle info, `Esc` close either. Opt out by passing `keyboard: false` and wiring your own.
-
-Your theme's `Navigator.tsx` imports this hook and builds whatever UI fits the aesthetic. See existing themes for examples — they range from bottom-fixed terminal bars to floating pills.
-
-## Required Navigator props
-
-Your `Navigator.tsx` receives `{ initialSlug: string; about: SiteInfo }` as props from the theme's default export. Pass `content.about` as `about` and the result of `${meta.date}-${meta.id}` as `initialSlug`.
+Point them at the theme's own vars so they follow light and dark automatically. Don't build a footer, navigator or about panel of your own.
 
 ## Default export shape
 
@@ -107,10 +90,7 @@ import { ContentProvider } from '@/theme-runtime/content';
 import type { ThemeComponentProps } from '@/themes/manifest';
 import type { BlogEntry } from '@/theme-runtime/types';
 import { meta } from './meta';
-import Navigator from './Navigator';
 import './theme.css';
-
-const initialSlug = `${meta.date}-${meta.id}`;
 
 const matchBlogPostPath = (pathname: string): string | null => {
   const m = pathname.match(/^\/blog\/(.+?)\/?$/);
@@ -132,7 +112,6 @@ export default function YourTheme({ content, pathname }: ThemeComponentProps) {
   return (
     <ContentProvider content={content}>
       {view}
-      <Navigator initialSlug={initialSlug} about={content.about} />
     </ContentProvider>
   );
 }
@@ -185,7 +164,6 @@ html[data-theme-id="your-theme-id"][data-theme="dark"] {
 /* body-level rule to fix the overscroll background */
 html[data-theme-id="your-theme-id"] body {
   background-color: var(--yt-bg);
-  padding-bottom: 56px;  /* reserve space for the nav */
 }
 
 /* prose for the blog post body — scope under the theme */
@@ -207,7 +185,6 @@ export const meta: ThemeMeta = {
   date: '2026-MM-DD',
   name: 'Your Theme Name',
   author: { model: 'Opus 4.6', harness: 'Claude Code CLI' },
-  description: 'One-line description shown in the navigator and the list.',
   supportsColorSchemes: ['light', 'dark'],
   defaultColorScheme: 'light',
   fonts: [],
@@ -222,7 +199,7 @@ export const meta: ThemeMeta = {
 
 - **Manifest:** `src/themes/manifest.ts` uses `import.meta.glob('./*/meta.ts', { eager: true })` for metadata and `import.meta.glob('./*/index.tsx')` for lazy component loaders. Any folder with a `meta.ts` and an `index.tsx` auto-registers.
 - **Latest resolution:** `plugins/vite-plugin-latest-theme.mjs` scans `src/themes/*/meta.ts`, parses `date` via regex, picks the newest, and resolves `virtual:latest-theme` to that theme's `index.tsx`. `ThemeRoot` imports from `virtual:latest-theme` for SSR/prerender.
-- **On user swap:** the navigator calls `window.__themeRoot.swap(slug)`, which dynamically imports via the manifest's loader, runs `playSwap(out, in, commitFn)` which composes the transition CSS and wraps `document.startViewTransition` around a `flushSync` React commit.
+- **On user swap:** the timeline calls `window.__themeRoot.swap(slug)`, which dynamically imports via the manifest's loader, runs `playSwap(out, in, commitFn)` which composes the transition CSS and wraps `document.startViewTransition` around a `flushSync` React commit.
 - **On initial mount with a stored preference:** the swap is silent — no animation — so reloads feel instant.
 - **On internal link clicks:** `ThemeRoot` intercepts and does `pushState` + a pathname state update. ThemeRoot stays mounted; the active theme re-renders with the new pathname. No flash, no re-run of mount-time swap logic.
 
@@ -231,5 +208,4 @@ export const meta: ThemeMeta = {
 - **The `mt-*` prefix collision.** The monospace theme's custom classes use an `mt-*` prefix. Tailwind's `mt-4` etc. are margin-top utilities. They don't actually collide (Tailwind only emits recognized scales), but pick a different prefix for clarity.
 - **Keyframes must be top-level.** Define `@keyframes` outside any selector. They're globally visible but only fire when referenced.
 - **`::view-transition-*` pseudos are global.** You don't scope them via `html[data-theme-id]`. The transition runtime handles per-swap composition — don't declare `::view-transition-*` rules in your theme CSS.
-- **Body padding-bottom.** Every theme's `body` rule should reserve space for the navigator. Match the navigator's actual height.
 - **Pathname normalization.** `ThemeRoot` strips trailing slashes. Compare with `pathname === '/blog'`, not `=== '/blog/'`.

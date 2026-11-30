@@ -1,7 +1,6 @@
 export * from './types';
 export * from './content';
 export * from './prefs';
-export * from './navigator';
 export * from './transitions';
 
 import { getCollection, render } from 'astro:content';
@@ -23,21 +22,17 @@ const markZoomable = (html: string) => html.replace(/<(img|video)(\s|>)/g, '<$1 
 export const loadThemeContent = async (): Promise<ThemeContent> => {
   if (cached) return cached;
   cached = (async () => {
-    const [profileEntries, experienceEntries, experimentEntries, socialEntries, blogEntries, siteEntries] =
+    const [profileEntries, experienceEntries, experimentEntries, socialEntries, blogEntries] =
       await Promise.all([
         getCollection('profile'),
         getCollection('experience'),
         getCollection('experiments'),
         getCollection('socials'),
         getCollection('blog'),
-        getCollection('site'),
       ]);
 
     const reece = profileEntries.find((e) => e.id === 'reece');
     if (!reece) throw new Error('Missing profile/reece.json');
-
-    const about = siteEntries.find((e) => e.id === 'about');
-    if (!about) throw new Error('Missing site/about.json');
 
     const container = await AstroContainer.create();
     const blog = await Promise.all(
@@ -82,7 +77,6 @@ export const loadThemeContent = async (): Promise<ThemeContent> => {
       experiments,
       socials: socialEntries.map((e) => e.data).sort((a, b) => a.order - b.order),
       blog: blog.sort((a, b) => b.date.getTime() - a.date.getTime()),
-      about: about.data,
     };
   })();
   return cached;

@@ -5,7 +5,6 @@ export const meta: ThemeMeta = {
   date: '2026-01-01',
   name: 'Monospace Terminal',
   author: { model: 'Opus 4.5', harness: 'Claude Code CLI' },
-  description: 'A simple sharp theme, with small hints of terminal inspiration',
   supportsColorSchemes: ['light', 'dark'],
   defaultColorScheme: 'light',
   fonts: [

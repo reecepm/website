@@ -5,11 +5,6 @@ export const meta: ThemeMeta = {
   date: '2026-04-12',
   name: 'Projects Terminal',
   author: { model: 'Opus 4.6', harness: 'Claude Code CLI' },
-  description:
-    'Interactive terminal UI with dithered pixel mesh background, inspired by Stripe projects.dev.',
-  inspiration: [
-    { label: 'Stripe projects.dev', url: 'https://projects.dev' },
-  ],
   supportsColorSchemes: ['light', 'dark'],
   defaultColorScheme: 'dark',
   fonts: [{ family: 'geist-mono', weights: [400, 500, 600] }],
