@@ -56,6 +56,11 @@ html[data-theme-id='contour'] ::selection {
   min-height: 100vh;
   min-height: 100dvh;
 }
+@media (hover: none) {
+  .ct-root {
+    min-height: calc(100lvh + 96px);
+  }
+}
 .ct-fieldwrap {
   position: absolute;
   inset: 0;

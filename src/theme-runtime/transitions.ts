@@ -1,4 +1,5 @@
 import { themes } from '@/themes/manifest';
+import { prefersPlainTransitions } from './scheme-swap';
 import type { ThemeTransition } from './types';
 
 const STYLE_ID = '__theme-transition-style';
@@ -70,7 +71,7 @@ export const playSwap = async (
 ): Promise<void> => {
   removeExistingStyle();
 
-  const css = composeTransitionCss(outSlug, inSlug);
+  const css = prefersPlainTransitions() ? '' : composeTransitionCss(outSlug, inSlug);
   if (css) injectStyle(css);
 
   const startViewTransition = (document as unknown as {

@@ -1,5 +1,6 @@
 import { flushSync } from 'react-dom';
 import { BAYER } from './field';
+import { plainSchemeSwap } from '@/theme-runtime/scheme-swap';
 
 const CELL = 3;
 const DURATION = 950;
@@ -9,10 +10,7 @@ type ViewTransition = { ready: Promise<void>; finished: Promise<void> };
 
 export const swapScheme = (origin: HTMLElement, apply: () => void) => {
   const start = (document as unknown as { startViewTransition?: (cb: () => void) => ViewTransition }).startViewTransition;
-  if (typeof start !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    apply();
-    return;
-  }
+  if (plainSchemeSwap(apply) || typeof start !== 'function') return;
 
   const cols = Math.ceil(window.innerWidth / CELL);
   const rows = Math.ceil(window.innerHeight / CELL);

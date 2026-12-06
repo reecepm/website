@@ -190,6 +190,12 @@ html[data-theme-id='interference'] ::selection {
 .if-role {
   font-size: 13px;
 }
+.if-role span {
+  white-space: nowrap;
+}
+.if-short {
+  display: none;
+}
 .if-bio {
   text-wrap: pretty;
   margin: 20px 0 64px;
@@ -398,6 +404,12 @@ html[data-scheme-swap='interference']::view-transition-new(root) {
 @media (max-width: 640px) {
   .if-nav {
     gap: 18px;
+  }
+  .if-long {
+    display: none;
+  }
+  .if-short {
+    display: inline;
   }
   .if-fieldwrap,
   .if-field {

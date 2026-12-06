@@ -8,16 +8,14 @@ import type { BlogEntry, ColorScheme, ExperimentEntry, ThemeContent } from '@/th
 import { createInk, PALETTE, type Ink } from './ink';
 import { meta } from './meta';
 import './theme.css';
+import { plainSchemeSwap } from '@/theme-runtime/scheme-swap';
 
 const OUT_MS = 180;
 
 const swapScheme = (origin: HTMLElement, apply: () => void) => {
   const start = (document as unknown as { startViewTransition?: (cb: () => void) => { finished: Promise<void> } })
     .startViewTransition;
-  if (typeof start !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    apply();
-    return;
-  }
+  if (plainSchemeSwap(apply) || typeof start !== 'function') return;
   const root = document.documentElement;
   const r = origin.getBoundingClientRect();
   root.style.setProperty('--ts-origin-x', `${r.left + r.width / 2}px`);

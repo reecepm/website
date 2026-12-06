@@ -58,6 +58,29 @@ html[data-theme-id='half-field'] ::selection {
   display: block;
   pointer-events: none;
 }
+.hf-fieldwrap {
+  display: contents;
+}
+@media (hover: none) {
+  html[data-theme-id='half-field'] body {
+    position: relative;
+    min-height: calc(100lvh + 96px);
+  }
+  .hf-fieldwrap {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .hf-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: calc(100lvh + 96px);
+    will-change: transform;
+  }
+}
 
 .hf-page {
   position: relative;

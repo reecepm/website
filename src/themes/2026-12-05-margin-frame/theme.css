@@ -24,8 +24,9 @@ html[data-theme-id='margin-frame'] {
   --timeline-fg: var(--mf-tx);
   --timeline-bg: var(--mf-bg);
   --timeline-accent: var(--mf-teal);
+  --mf-edge: #1c4b53;
 
-  background-color: var(--mf-bg);
+  background-color: var(--mf-edge);
   color: var(--mf-tx);
   font-family: var(--mf-sans);
   -webkit-font-smoothing: antialiased;
@@ -40,10 +41,8 @@ html[data-theme-id='margin-frame'][data-theme='light'] {
   --mf-teal: #0f9488;
   --mf-pink: #e2336f;
   --mf-amber: #c98200;
+  --mf-edge: #c3dcd7;
   color-scheme: light;
-}
-html[data-theme-id='margin-frame'] body {
-  background-color: var(--mf-bg);
 }
 html[data-theme-id='margin-frame'] ::selection {
   background-color: color-mix(in oklab, var(--mf-teal) 30%, transparent);
@@ -58,8 +57,14 @@ html[data-theme-id='margin-frame'] ::selection {
 
 .mf-root {
   position: relative;
+  background-color: var(--mf-bg);
   min-height: 100vh;
   min-height: 100dvh;
+}
+@media (hover: none) {
+  .mf-root {
+    min-height: calc(100lvh + 96px);
+  }
 }
 .mf-fieldwrap {
   position: absolute;

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { followViewport } from '@/theme-runtime/follow-viewport';
 import type { ColorScheme } from '@/theme-runtime/types';
 
 const FRAGMENT = `precision highp float;
@@ -189,5 +190,11 @@ export default function Field({ scheme }: { scheme: ColorScheme }) {
     };
   }, []);
 
-  return <canvas ref={ref} className="hf-field" aria-hidden="true" />;
+  useEffect(() => followViewport(ref.current!), []);
+
+  return (
+    <div className="hf-fieldwrap">
+      <canvas ref={ref} className="hf-field" aria-hidden="true" />
+    </div>
+  );
 }

@@ -29,9 +29,15 @@ const experimentName = (title: string) => title.split(': ')[0];
 
 const socialLabel = (s: SocialEntry) => {
   if (s.url.startsWith('mailto:')) return s.url.slice('mailto:'.length);
-  if (s.name === 'twitter') return `X @${s.url.split('/').pop()}`;
   if (s.name === 'linkedin') return 'LinkedIn';
-  return s.url.replace(/^https?:\/\//, '');
+  const [long, short] =
+    s.name === 'twitter' ? [`X @${s.url.split('/').pop()}`, 'X'] : [s.url.replace(/^https?:\/\//, ''), 'GitHub'];
+  return (
+    <>
+      <span className="if-long">{long}</span>
+      <span className="if-short">{short}</span>
+    </>
+  );
 };
 
 const external = (url: string) =>
@@ -97,7 +103,7 @@ const Landing = ({ content }: { content: ThemeContent }) => {
       <header className="if-intro">
         <h1>{profile.name}</h1>
         <div className="if-mono if-role if-ink-text">
-          {profile.role} · {profile.location} · {profile.focus}
+          <span>{profile.role}</span> · <span>{profile.location}</span> · <span>{profile.focus}</span>
         </div>
         <p className="if-bio">{profile.bio}</p>
       </header>

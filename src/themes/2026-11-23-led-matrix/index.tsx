@@ -293,10 +293,20 @@ export default function LedMatrix({ content, pathname }: ThemeComponentProps) {
     return () => window.clearTimeout(timer);
   }, [pathname, shown]);
 
+  const navRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
-    if (target) target.scrollIntoView();
-    else window.scrollTo(0, 0);
+    if (target) {
+      target.scrollIntoView();
+      return;
+    }
+    const nav = navRef.current;
+    if (!nav || getComputedStyle(nav.parentElement!).position === 'sticky') {
+      window.scrollTo(0, 0);
+      return;
+    }
+    const top = Math.max(0, nav.getBoundingClientRect().top + window.scrollY - 24);
+    if (window.scrollY > top) window.scrollTo(0, top);
   }, [shown]);
 
   const { profile } = content;
@@ -305,6 +315,18 @@ export default function LedMatrix({ content, pathname }: ThemeComponentProps) {
     <a href={href} aria-current={current === key ? 'page' : undefined}>
       {label}
     </a>
+  );
+
+  const socials = content.socials.map((s) => (
+    <a key={s.name} href={s.url} {...external(s.url)}>
+      {socialLabel(s)}
+    </a>
+  ));
+  const toggle = (
+    <SchemeToggle
+      scheme={scheme}
+      onToggle={(el) => swapScheme(el, () => setScheme(scheme === 'dark' ? 'light' : 'dark'))}
+    />
   );
 
   return (
@@ -321,25 +343,20 @@ export default function LedMatrix({ content, pathname }: ThemeComponentProps) {
                 </div>
               </div>
               <p className="lm-bio">{profile.bio}</p>
-              <nav className="lm-head lm-nav">
+              <nav ref={navRef} className="lm-head lm-nav">
                 {link('/', 'index', 'Index')}
                 {link('/blog', 'writing', 'Writing')}
                 {link('/experiments', 'experiments', 'Experiments')}
+                <span className="lm-nav-scheme">{toggle}</span>
               </nav>
-              <div className="lm-mono lm-links">
-                {content.socials.map((s) => (
-                  <a key={s.name} href={s.url} {...external(s.url)}>
-                    {socialLabel(s)}
-                  </a>
-                ))}
-                <SchemeToggle
-                  scheme={scheme}
-                  onToggle={(el) => swapScheme(el, () => setScheme(scheme === 'dark' ? 'light' : 'dark'))}
-                />
+              <div className="lm-mono lm-links lm-links-side">
+                {socials}
+                {toggle}
               </div>
             </aside>
             <main key={shown} className="lm-main" data-leaving={leaving || undefined}>
               <View path={shown} content={content} />
+              <div className="lm-mono lm-links lm-links-foot">{socials}</div>
             </main>
           </div>
         </SchemeContext.Provider>

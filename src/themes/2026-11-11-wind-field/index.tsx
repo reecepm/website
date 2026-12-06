@@ -8,14 +8,12 @@ import type { BlogEntry, ColorScheme, ExperimentEntry, SocialEntry, ThemeContent
 import Field from './Field';
 import { meta } from './meta';
 import './theme.css';
+import { plainSchemeSwap } from '@/theme-runtime/scheme-swap';
 
 const swapScheme = (apply: () => void) => {
   const start = (document as unknown as { startViewTransition?: (cb: () => void) => { finished: Promise<void> } })
     .startViewTransition;
-  if (typeof start !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    apply();
-    return;
-  }
+  if (plainSchemeSwap(apply) || typeof start !== 'function') return;
   const root = document.documentElement;
   root.dataset.schemeSwap = 'wind-field';
   start

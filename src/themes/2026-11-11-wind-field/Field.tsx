@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { followViewport } from '@/theme-runtime/follow-viewport';
 import type { ColorScheme } from '@/theme-runtime/types';
 
 const CW = 9;
@@ -478,5 +479,11 @@ export default function Field({ scheme }: { scheme: ColorScheme }) {
     engine.current?.setScheme(scheme);
   }, [scheme]);
 
-  return <canvas ref={ref} className="wf-field" aria-hidden="true" />;
+  useEffect(() => followViewport(ref.current!), []);
+
+  return (
+    <div className="wf-fieldwrap">
+      <canvas ref={ref} className="wf-field" aria-hidden="true" />
+    </div>
+  );
 }

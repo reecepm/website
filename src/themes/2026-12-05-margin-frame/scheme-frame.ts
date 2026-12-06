@@ -1,4 +1,5 @@
 import { flushSync } from 'react-dom';
+import { plainSchemeSwap } from '@/theme-runtime/scheme-swap';
 
 const CELL = 16;
 const DURATION = 950;
@@ -13,10 +14,7 @@ type ViewTransition = { ready: Promise<void>; finished: Promise<void> };
 
 export const swapScheme = (apply: () => void) => {
   const start = (document as unknown as { startViewTransition?: (cb: () => void) => ViewTransition }).startViewTransition;
-  if (typeof start !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    apply();
-    return;
-  }
+  if (plainSchemeSwap(apply) || typeof start !== 'function') return;
 
   const W = window.innerWidth;
   const H = window.innerHeight;

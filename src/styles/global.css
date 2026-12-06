@@ -76,7 +76,7 @@ body {
   z-index: 1000;
   display: flex;
   align-items: center;
-  padding: 0 7px;
+  padding: 0 4px;
   font-family: var(--timeline-font, ui-monospace, SFMono-Regular, Menlo, monospace);
   font-size: 11px;
   line-height: 1;
@@ -102,9 +102,43 @@ body {
       0 8px 24px -12px rgb(0 0 0 / 0.3);
   }
 }
-.tl-label {
+.tl-tick {
+  width: 11px;
+  height: 32px;
+}
+.tl-label,
+.tl-menu {
   transform-origin: bottom right;
   animation: tl-pop 180ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.tl-menu {
+  width: 240px;
+  background-color: var(--tl-bg);
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.tl-item {
+  min-height: 50px;
+  transition: background-color 150ms ease;
+}
+.tl-item:hover,
+.tl-item[aria-current] {
+  background-color: color-mix(in oklab, var(--tl-fg) 6%, transparent);
+}
+@media (hover: none) {
+  .tl {
+    padding: 0 8px;
+  }
+  .tl-tick {
+    width: 9px;
+    height: 40px;
+  }
+  .tl[data-open] {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--tl-fg) 30%, transparent),
+      0 8px 24px -12px rgb(0 0 0 / 0.3);
+  }
 }
 @keyframes tl-pop {
   from {
@@ -113,7 +147,20 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tl-label {
+  .tl-label,
+  .tl-menu {
     animation: none;
+  }
+}
+
+html[data-scheme-swap='fade']::view-transition-old(root) {
+  animation: none;
+}
+html[data-scheme-swap='fade']::view-transition-new(root) {
+  animation: scheme-fade 320ms ease both;
+}
+@keyframes scheme-fade {
+  from {
+    opacity: 0;
   }
 }

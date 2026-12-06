@@ -59,6 +59,29 @@ html[data-theme-id='wind-field'] ::selection {
   display: block;
   pointer-events: none;
 }
+.wf-fieldwrap {
+  display: contents;
+}
+@media (hover: none) {
+  html[data-theme-id='wind-field'] body {
+    position: relative;
+    min-height: calc(100lvh + 96px);
+  }
+  .wf-fieldwrap {
+    display: block;
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .wf-field {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: calc(100lvh + 96px);
+    will-change: transform;
+  }
+}
 
 .wf-shell {
   width: min(600px, 100vw - 40px);
