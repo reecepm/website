@@ -38,7 +38,7 @@ export default function Landing() {
         .v4-tags { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; margin: 0; padding: 0; list-style: none; }
       `}</style>
 
-      <div className="mx-auto max-w-[600px] px-6 py-20 flex flex-col gap-12">
+      <div className="mx-auto max-w-[600px] px-6 pt-[clamp(2.5rem,7vh,5rem)] pb-20 flex flex-col gap-12">
 
         <Header />
 

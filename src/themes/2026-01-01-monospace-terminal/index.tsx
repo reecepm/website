@@ -255,6 +255,7 @@ const PageHeader = () => (
     </a>
     <nav className="flex items-center gap-6">
       <a href="/experiments" className="font-mono text-sm text-[var(--mt-muted)] hover:text-[var(--mt-accent)] transition-colors">experiments</a><a href="/blog" className="font-mono text-sm text-[var(--mt-muted)] hover:text-[var(--mt-accent)] transition-colors">blog</a>
+      <ThemeToggle />
     </nav>
   </header>
 );
