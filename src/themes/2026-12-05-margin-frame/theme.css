@@ -393,6 +393,12 @@ html[data-scheme-swap='margin-frame']::view-transition-new(root) {
     gap: 48px;
     padding-top: 40px;
   }
+  .mf-intro {
+    display: contents;
+  }
+  .mf-intro > .mf-socials {
+    order: 1;
+  }
   .mf-intro h1,
   .mf-header h1 {
     font-size: 36px;
