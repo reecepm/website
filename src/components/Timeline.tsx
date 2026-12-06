@@ -70,7 +70,7 @@ export default function Timeline({ currentSlug }: { currentSlug: string }) {
     <div
       role="group"
       aria-label="Previous versions of this site"
-      className="tl group touch-none select-none"
+      className="tl tl-surface group touch-none select-none rounded-full"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}

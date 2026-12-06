@@ -1,5 +1,6 @@
 import Header from './Header';
 import { Reece, Experience, Projects, Blog, Socials } from '@/theme-runtime/content';
+import { useHoverAccordion } from '@/theme-runtime/hover-accordion';
 
 const monthYear = (date: Date) =>
   date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
@@ -16,12 +17,14 @@ export default function Landing() {
   const projects = Projects.useAll();
   const posts = Blog.useAll();
   const socials = Socials.useAll();
+  useHoverAccordion('.v4-row', '.v4-detail');
 
   return (
     <>
       <style>{`
         /* hover/focus reveal: company + role + dates at a glance, detail on intent */
-        .v4-row { padding: 0.85rem 0; outline: none; }
+        .v4-row { position: relative; padding: 0.85rem 0; outline: none; }
+        .v4-row[data-open]::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: var(--hold, 0px); z-index: 1; }
         .v4-row + .v4-row { border-top: 1px solid var(--qd-line); }
         .v4-detail {
           display: grid;
@@ -30,8 +33,7 @@ export default function Landing() {
           transition: grid-template-rows 320ms cubic-bezier(0.2, 0.8, 0.3, 1), opacity 260ms ease;
         }
         .v4-detail > div { overflow: hidden; min-height: 0; }
-        .v4-row:hover .v4-detail,
-        .v4-row:focus-within .v4-detail { grid-template-rows: 1fr; opacity: 1; }
+        .v4-row[data-open] .v4-detail { grid-template-rows: 1fr; opacity: 1; }
         .v4-detail-inner { padding-top: 0.6rem; display: flex; flex-direction: column; gap: 0.5rem; }
         .v4-tags { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; margin: 0; padding: 0; list-style: none; }
       `}</style>
@@ -48,7 +50,7 @@ export default function Landing() {
           <p className="qd-mono text-[13px] text-[var(--qd-muted)] m-0 tracking-[0.04em]">
             {profile.role} &middot; {profile.focus} &middot; {profile.location}
           </p>
-          <p className="text-[15px] leading-[22.5px] text-[var(--qd-text-soft)] m-0 max-w-[54ch]">
+          <p className="text-[15px] leading-[22.5px] text-[var(--qd-text-soft)] m-0 max-w-[54ch] text-pretty">
             {profile.bio}
           </p>
         </section>

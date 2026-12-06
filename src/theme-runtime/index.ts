@@ -11,6 +11,8 @@ import type { ThemeContent } from './types';
  *  every markdown post for every prerendered page. */
 let cached: Promise<ThemeContent> | null = null;
 
+const bindShortWords = (text: string) => text.replace(/(^|\s)(I|I'm) /g, '$1$2\u00a0');
+
 /** Mark every content image/video as zoomable so the global lightbox in
  *  ThemeRoot can expand them on click, across every theme. */
 const markZoomable = (html: string) => html.replace(/<(img|video)(\s|>)/g, '<$1 data-zoom$2');
@@ -72,7 +74,7 @@ export const loadThemeContent = async (): Promise<ThemeContent> => {
     experiments.forEach((e, i) => (e.order = i));
 
     return {
-      profile: reece.data,
+      profile: { ...reece.data, bio: bindShortWords(reece.data.bio) },
       experience: experienceEntries.map((e) => e.data).sort((a, b) => a.order - b.order),
       experiments,
       socials: socialEntries.map((e) => e.data).sort((a, b) => a.order - b.order),
