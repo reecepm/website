@@ -38,6 +38,9 @@ const GW = GX + 2;
 const GS = GW * (GY + 2);
 const IX = (i: number, j: number) => i + GW * j;
 
+const CLOCK_WRAP = 3600;
+const REVEAL_SECONDS = 1.6;
+
 const CHIP_W = 54;
 const CHIP_H = 24;
 
@@ -54,7 +57,8 @@ export const createInk = (): Ink => {
   const dpr = typeof window !== 'undefined' ? Math.min(3, window.devicePixelRatio || 1) : 1;
   const chips = new Set<Chip>();
   let hero: { canvas: HTMLCanvasElement; g: CanvasRenderingContext2D } | null = null;
-  let t = 0;
+  let t = typeof window !== 'undefined' ? (Date.now() / 1000) % CLOCK_WRAP : 0;
+  let reveal = still ? 1 : 0;
   let last = 0;
   let raf = 0;
   let shot = 4;
@@ -229,6 +233,8 @@ export const createInk = (): Ink => {
     }
   };
 
+  const grown = (pos: number, jitter: number) => sm(0, 1, (reveal * 1.4 - pos * 0.75 - jitter * 0.25) / 0.4);
+
   const drawHero = (g: CanvasRenderingContext2D) => {
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.clearRect(0, 0, W, H);
@@ -245,7 +251,8 @@ export const createInk = (): Ink => {
           const m = Math.min(1, ba * 1.4);
           for (let n = 0; n < 3; n++) col[n] += ((B[n][k] + B[n][k + 1] + B[n][k + GW] + B[n][k + GW + 1]) * 0.25 / ba - col[n]) * m;
         }
-        square(g, (cx + 0.5) * CELL + ux, (cy + 0.5) * CELL + uy, sm(0.22, 0.72, d), `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`);
+        const size = sm(0.22, 0.72, d) * grown(cx / CX, hs(cx, cy));
+        square(g, (cx + 0.5) * CELL + ux, (cy + 0.5) * CELL + uy, size, `rgb(${col[0] | 0},${col[1] | 0},${col[2] | 0})`);
       }
     g.globalAlpha = 1;
   };
@@ -260,7 +267,7 @@ export const createInk = (): Ink => {
         for (let x = 0; x < 9; x++) {
           let v = sm(0.25, 0.8, vn(x * 0.42 + c.seed + t * 0.22, r * 0.62 + c.seed * 1.7 - t * 0.09));
           v += (1 - v) * c.hover;
-          const s = 0.8 + 4.4 * v;
+          const s = (0.8 + 4.4 * v) * grown(x / 9, fr(c.seed));
           c.g.globalAlpha = sm(0.9, 1.6, s);
           c.g.fillRect(x * 6 + (6 - s) / 2, r * 6 + (6 - s) / 2, s, s);
         }
@@ -302,6 +309,7 @@ export const createInk = (): Ink => {
     const dt = last ? Math.min(0.034, (now - last) / 1000) : 0;
     last = now;
     if (!still || P.on) t += dt;
+    reveal = Math.min(1, reveal + dt / REVEAL_SECONDS);
     updatePointer(dt);
     if (hero) {
       simulate(dt);
