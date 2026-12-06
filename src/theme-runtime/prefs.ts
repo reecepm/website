@@ -9,6 +9,11 @@ const readStored = (): ColorScheme | null => {
   return v === 'light' || v === 'dark' ? v : null;
 };
 
+const readApplied = (): ColorScheme | null => {
+  const v = document.documentElement.getAttribute('data-theme');
+  return v === 'light' || v === 'dark' ? v : null;
+};
+
 const applyToDocument = (scheme: ColorScheme) => {
   document.documentElement.setAttribute('data-theme', scheme);
 };
@@ -17,7 +22,7 @@ export const useColorScheme = (fallback: ColorScheme = 'light') => {
   const [scheme, setSchemeState] = useState<ColorScheme>(fallback);
 
   useEffect(() => {
-    const stored = readStored() ?? fallback;
+    const stored = readStored() ?? readApplied() ?? fallback;
     setSchemeState(stored);
     applyToDocument(stored);
   }, [fallback]);
