@@ -170,6 +170,15 @@ html[data-theme-id='tape-spines'] ::selection {
 .ts-group {
   border-bottom: 1px solid var(--ts-rule);
 }
+.ts-group-label {
+  display: none;
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ts-mute);
+}
 .ts-row {
   display: grid;
   grid-template-columns: 54px 110px 1fr auto;
@@ -342,6 +351,12 @@ html[data-scheme-swap='tape-spines']::view-transition-new(root) {
     grid-template-columns: 54px 1fr auto;
   }
   .ts-cat {
+    display: none;
+  }
+  .ts-group-label {
+    display: block;
+  }
+  .ts-group:only-child .ts-group-label {
     display: none;
   }
   .ts-detail {

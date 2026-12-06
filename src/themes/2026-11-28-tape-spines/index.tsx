@@ -122,6 +122,7 @@ type Item = Omit<RowProps, 'index' | 'total' | 'label'>;
 
 const Group = ({ id, label, items, offset, total }: { id?: string; label: string; items: Item[]; offset: number; total: number }) => (
   <section id={id} className="ts-group">
+    <h2 className="ts-mono ts-group-label">{label}</h2>
     {items.map((item, i) => (
       <Row key={item.title} index={offset + i} total={total} label={i === 0 ? label : undefined} {...item} />
     ))}
