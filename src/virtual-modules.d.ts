@@ -1,5 +1,5 @@
-declare module 'virtual:latest-theme' {
+declare module 'virtual:default-theme' {
   import type { ThemeComponent } from '@/themes/manifest';
-  const LatestTheme: ThemeComponent;
-  export default LatestTheme;
+  const DefaultTheme: ThemeComponent;
+  export default DefaultTheme;
 }

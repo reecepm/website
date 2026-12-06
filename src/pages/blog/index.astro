@@ -1,13 +1,13 @@
 ---
 import ThemeShell from '@/components/ThemeShell.astro';
 import ThemeRoot from '@/components/ThemeRoot';
-import { getLatestTheme } from '@/themes/manifest';
+import { getDefaultTheme } from '@/themes/manifest';
 import { loadThemeContent } from '@/theme-runtime';
 
-const latest = getLatestTheme();
+const defaultTheme = getDefaultTheme();
 const content = await loadThemeContent();
 ---
 
-<ThemeShell meta={latest.meta} title="Blog — Reece Martin">
+<ThemeShell meta={defaultTheme.meta} title="Blog — Reece Martin">
   <ThemeRoot client:load content={content} pathname={Astro.url.pathname} />
 </ThemeShell>

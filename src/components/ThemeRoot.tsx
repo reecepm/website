@@ -1,18 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { getLatestTheme, getThemeBySlug, type ThemeComponent } from '@/themes/manifest';
+import { getDefaultTheme, getThemeBySlug, type ThemeComponent } from '@/themes/manifest';
 import { readStoredTheme, writeStoredTheme } from '@/theme-runtime/theme-cookie';
 import { playSwap } from '@/theme-runtime/transitions';
 import { initCarouselSwipe } from '@/theme-runtime/carousel-swipe';
 import type { ThemeContent } from '@/theme-runtime/types';
 import Timeline from './Timeline';
 
-// Static import of the latest theme resolved at build time by
-// `plugins/vite-plugin-latest-theme.mjs`. The plugin scans `src/themes/*`,
-// picks whichever has the most recent `date` in its meta, and rewrites this
-// import to point at it. All other themes load lazily via the manifest's
-// `load()` thunks. Adding a new theme = drop a folder, zero imports to touch.
-import LatestTheme from 'virtual:latest-theme';
+// Static import of the default theme resolved at build time by
+// `plugins/vite-plugin-default-theme.mjs`. The plugin scans `src/themes/*`,
+// picks the one marked `default: true` (else the most recent `date`), and
+// rewrites this import to point at it. All other themes load lazily via the
+// manifest's `load()` thunks. Adding a new theme = drop a folder, zero imports to touch.
+import DefaultTheme from 'virtual:default-theme';
 
 declare global {
   interface Window {
@@ -57,9 +57,9 @@ const isInternalLinkClick = (e: MouseEvent): HTMLAnchorElement | null => {
 };
 
 export default function ThemeRoot({ content, pathname: initialPathname }: Props) {
-  const latest = getLatestTheme();
+  const defaultTheme = getDefaultTheme();
 
-  const [currentSlug, setCurrentSlug] = useState(latest.slug);
+  const [currentSlug, setCurrentSlug] = useState(defaultTheme.slug);
   const [DynamicTheme, setDynamicTheme] = useState<ThemeComponent | null>(null);
   const [pathname, setPathname] = useState(normalizePath(initialPathname));
 
@@ -102,14 +102,14 @@ export default function ThemeRoot({ content, pathname: initialPathname }: Props)
     window.__themeRoot = { swap };
 
     // Initial-mount resolution: if the user's stored preference differs from
-    // the latest that static HTML prerendered, load + commit it SILENTLY.
+    // the default theme that static HTML prerendered, load + commit it SILENTLY.
     // A reload should feel like a reload, not replay the swap animation.
     const unhide = () => {
       document.documentElement.style.opacity = '';
     };
 
     const stored = readStoredTheme();
-    if (stored && stored !== latest.slug) {
+    if (stored && stored !== defaultTheme.slug) {
       const entry = getThemeBySlug(stored);
       if (entry) {
         entry.load().then(
@@ -225,7 +225,7 @@ export default function ThemeRoot({ content, pathname: initialPathname }: Props)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const Theme: ThemeComponent = DynamicTheme ?? LatestTheme;
+  const Theme: ThemeComponent = DynamicTheme ?? DefaultTheme;
 
   return (
     <>

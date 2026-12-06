@@ -4,6 +4,7 @@ export const meta: ThemeMeta = {
   id: 'tape-spines',
   date: '2026-11-28',
   name: 'Tape Spines',
+  default: true,
   author: { model: 'Fable 5.2', harness: 'Claude Code' },
   supportsColorSchemes: ['light', 'dark'],
   defaultColorScheme: 'light',

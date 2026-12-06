@@ -88,6 +88,8 @@ export type ThemeMeta = {
   author: ThemeAuthor;
   supportsColorSchemes?: ColorScheme[];
   defaultColorScheme?: ColorScheme;
+  /** Shown to visitors without a stored theme, regardless of date. Set on one theme at most. */
+  default?: boolean;
   fonts?: FontSpec[];
   transitions?: ThemeTransitions;
 };

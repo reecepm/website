@@ -42,13 +42,14 @@ const discovered: ThemeEntry[] = Object.entries(metaModules).map(([metaPath, mod
   };
 });
 
-/** Newest-first order. The first entry is the "latest" — the default shown
- *  to visitors without a stored preference. */
+/** Newest-first order, as the version timeline shows them. */
 export const themes: ThemeEntry[] = [...discovered].sort((a, b) =>
   b.meta.date.localeCompare(a.meta.date),
 );
 
-export const getLatestTheme = (): ThemeEntry => themes[0];
+/** The theme shown to visitors without a stored preference: the one whose
+ *  meta sets `default: true`, else the newest. */
+export const getDefaultTheme = (): ThemeEntry => themes.find((t) => t.meta.default) ?? themes[0];
 
 export const getThemeBySlug = (slug: string): ThemeEntry | undefined =>
   themes.find((t) => t.slug === slug);
